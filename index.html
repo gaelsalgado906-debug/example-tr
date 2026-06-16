@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full" data-theme="dark">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJE5ESK6ZG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DJE5ESK6ZG');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gael Page - Coming Soon</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <style>
+    @layer theme, base, components, utilities;
+    @layer theme {
+      :root, :host {
+        --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+        --spacing: 0.25rem;
+        --container-md: 28rem;
+        --text-xs: 0.75rem;
+        --text-xs--line-height: calc(1 / 0.75);
+        --text-lg: 1.125rem;
+        --text-lg--line-height: calc(1.75 / 1.125);
+        --text-xl: 1.25rem;
+        --text-xl--line-height: calc(1.75 / 1.25);
+        --text-3xl: 1.875rem;
+        --text-3xl--line-height: calc(2.25 / 1.875);
+        --font-weight-bold: 700;
+        --font-weight-black: 900;
+        --tracking-tight: -0.025em;
+        --tracking-wider: 0.05em;
+        --tracking-widest: 0.1em;
+        --leading-relaxed: 1.625;
+        --radius-lg: 0.5rem;
+        --radius-xl: 0.75rem;
+        --radius-2xl: 1rem;
+        --blur-xl: 24px;
+        --blur-2xl: 40px;
+        --default-transition-duration: 150ms;
+        --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        --default-font-family: var(--font-mono);
+        --default-mono-font-family: var(--font-mono);
+      }
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #04060a;
+      --text-color: #a5b4fc;
+      --text-muted: #475569;
+      --card-bg: rgba(8, 12, 20, 0.65);
+      --card-border: rgba(59, 130, 246, 0.15);
+      --video-opacity: 0.45;
+      --particle-color: rgba(99, 102, 241, 0.25);
+      --particle-shadow: rgba(99, 102, 241, 0.5);
+    }
+
+    [data-theme="white-abstract"] {
+      --bg-color: #f7f7fa;
+      --text-color: #23232b;
+      --text-muted: #6a6a7a;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(30, 30, 40, 0.12);
+      --video-opacity: 0.12;
+      --particle-color: rgba(58, 142, 255, 0.3);
+      --particle-shadow: rgba(58, 142, 255, 0.4);
+    }
+
+    body, main, div, span, p, h1, button, i, ul, li, a {
+      transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                  border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                  color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.5s ease;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 20%, rgba(58, 142, 255, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(45, 112, 204, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    [data-theme="white-abstract"] body::before {
+      background: radial-gradient(circle at 20% 20%, rgba(58, 142, 255, 0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(45, 112, 204, 0.1) 0%, transparent 50%),
+                  url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+      opacity: 0.6;
+    }
+
+    .background-video-container {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: -3;
+      overflow: hidden;
+      background-color: var(--bg-color);
+    }
+
+    .background-video {
+      position: absolute;
+      top: 50%; left: 50%;
+      min-width: 100%; min-height: 100%;
+      width: auto; height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      opacity: var(--video-opacity);
+    }
+
+    .dashboard-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #6366f1;
+      font-weight: bold;
+      opacity: 0.9;
+    }
+
+    .particles-layer {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .cyber-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--particle-color);
+      box-shadow: 0 0 10px var(--particle-shadow);
+      animation: floatVertical infinite ease-in-out;
+      bottom: -20px;
+    }
+
+    @keyframes floatVertical {
+      0% { transform: translateY(0) scale(0.3); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(-115vh) scale(1.3); opacity: 0; }
+    }
+
+    .dropdown-menu {
+      display: none;
+    }
+    .dropdown-menu.show {
+      display: block;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center relative overflow-x-hidden font-mono antialiased selection:bg-indigo-500/40 m-0" style="background-color: var(--bg-color); color: var(--text-color);">
+
+  <div class="background-video-container">
+    <video autoplay loop muted playsinline class="background-video">
+      <source src="https://res.cloudinary.com/dkqqcqf6f/video/upload/v1749751051/Screen_Recording_2025-06-12_at_10.56.46_AM_nfptwx.mov" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="absolute inset-0 bg-gradient-to-tr from-[#020408]/10 via-transparent to-[#020408]/10 z-[-2] pointer-events-none"></div>
+  <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-[140px] z-[-2] pointer-events-none" style="background: rgba(99, 102, 241, 0.06);"></div>
+
+  <div class="particles-layer">
+    <div class="cyber-particle w-1.5 h-1.5 left-[10%]" style="animation-delay: 0s; animation-duration: 9s;"></div>
+    <div class="cyber-particle w-2.5 h-2.5 left-[25%]" style="animation-delay: 3.5s; animation-duration: 13s;"></div>
+    <div class="cyber-particle w-2 h-2 left-[45%]" style="animation-delay: 1.2s; animation-duration: 10s;"></div>
+    <div class="cyber-particle w-3 h-3 left-[60%]" style="animation-delay: 5s; animation-duration: 16s;"></div>
+    <div class="cyber-particle w-1.5 h-1.5 left-[75%]" style="animation-delay: 2.2s; animation-duration: 11s;"></div>
+    <div class="cyber-particle w-2.5 h-2.5 left-[90%]" style="animation-delay: 6.8s; animation-duration: 14s;"></div>
+  </div>
+
+  <main class="mx-4 max-w-md w-full border rounded-xl p-6 backdrop-blur-xl text-center space-y-6 relative z-10 shadow-2xl" style="background-color: var(--card-bg); border-color: var(--card-border);">
+    
+    <div class="flex justify-between items-center text-[10px] border-b pb-3 font-sans tracking-wider relative" style="border-color: var(--card-border); color: var(--text-muted);">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.8)]"></span>
+        <span style="color: var(--text-color)">WIND // HUB</span>
+      </div>
+      
+      <div class="flex gap-2 items-center">
+        <button id="theme-toggle" class="cursor-pointer border px-1.5 py-0.5 rounded flex items-center hover:scale-105 active:scale-95" style="border-color: var(--card-border); color: var(--text-color); background: rgba(0,0,0,0.05)">
+          <i class="fa-solid fa-circle-half-stroke mr-1 text-indigo-400"></i><span id="theme-text">Modo Claro</span>
+        </button>
+        <span class="border px-1.5 py-0.5 rounded" style="border-color: var(--card-border);">FX: On</span>
+        
+        <div class="relative">
+          <button id="lang-btn" class="cursor-pointer border px-1.5 py-0.5 rounded flex items-center gap-1 uppercase" style="border-color: var(--card-border); color: var(--text-color); background: rgba(0,0,0,0.05)">
+            <span id="current-lang">ESPAÑOL</span> <i class="fa-solid fa-chevron-down text-[8px]"></i>
+          </button>
+          <ul id="lang-dropdown" class="dropdown-menu absolute right-0 mt-1 w-28 rounded border text-left p-1 z-50 text-[9px] shadow-xl backdrop-blur-md" style="background-color: var(--bg-color); border-color: var(--card-border); color: var(--text-color);">
+            <li class="cursor-pointer px-2 py-1 rounded hover:bg-indigo-500/20" data-lang="es">ESPAÑOL</li>
+            <li class="cursor-pointer px-2 py-1 rounded hover:bg-indigo-500/20" data-lang="en">ENGLISH</li>
+            <li class="cursor-pointer px-2 py-1 rounded hover:bg-indigo-500/20" data-lang="fr">FRANÇAIS</li>
+            <li class="cursor-pointer px-2 py-1 rounded hover:bg-indigo-500/20" data-lang="de">DEUTSCH</li>
+            <li class="cursor-pointer px-2 py-1 rounded hover:bg-indigo-500/20" data-lang="ko">한국인</li>
+            <li class="cursor-pointer px-2 py-1 rounded hover:bg-indigo-500/20" data-lang="zh">中國人</li>
+            <li class="cursor-pointer px-2 py-1 rounded hover:bg-indigo-500/20" data-lang="morse">MORSE</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="text-features" class="dashboard-title visible">Features</div>
+
+    <div class="flex justify-center pt-1">
+      <div class="relative inline-flex">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center border border-indigo-500/30 bg-indigo-950/20 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+          <i class="fa-solid fa-rocket text-base text-indigo-400 animate-bounce"></i>
+        </div>
+        <span class="absolute inset-0 rounded-full animate-ping pointer-events-none bg-indigo-500/10"></span>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h1 id="text-title" class="text-xl font-bold tracking-widest text-indigo-400 drop-shadow-[0_0_10px_rgba(99,102,241,0.3)] uppercase">
+        Gael Page: something coming soon!
+      </h1>
+      
+      <div id="text-status" class="inline-block bg-amber-500/5 border border-amber-500/30 rounded-full px-4 py-0.5 text-[10px] font-bold text-amber-500 tracking-wide uppercase">
+        main
+      </div>
+
+      <p id="text-description" class="text-[11px] leading-relaxed max-w-xs mx-auto font-sans opacity-80" style="color: var(--text-color);">
+       coming soon[?].
+      </p>
+    </div>
+
+    <div class="border rounded-lg p-4 space-y-2 shadow-inner" style="background-color: rgba(0,0,0,0.12); border-color: var(--card-border);">
+      <span id="text-progress-lbl" class="text-[10px] uppercase tracking-widest block" style="color: var(--text-muted);">Progreso del Despliegue</span>
+      <div id="text-progress-val" class="text-3xl font-bold tracking-widest text-indigo-400 drop-shadow-[0_0_8px_rgba(129,140,248,0.3)]">
+        85% COMPLETADO
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center gap-2 text-[10px] pt-1" style="color: var(--text-muted);">
+      <i class="fa-solid fa-rotate text-indigo-500/60 animate-spin text-[9px]"></i>
+      <span id="text-analysis">analytics is waiting and verifing you...</span>
+    </div>
+
+    <div class="pt-4 flex justify-center gap-3 border-t" style="border-color: var(--card-border);">
+      <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center border transition-all duration-200 hover:border-indigo-500/50 hover:text-indigo-400 shadow-md" style="background-color: rgba(0,0,0,0.05); border-color: var(--card-border); color: var(--text-muted)">
+        <i class="fa-brands fa-github text-base"></i>
+      </a>
+      <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center border transition-all duration-200 hover:border-indigo-500/50 hover:text-indigo-400 shadow-md" style="background-color: rgba(0,0,0,0.05); border-color: var(--card-border); color: var(--text-muted)">
+        <i class="fa-brands fa-x-twitter text-base"></i>
+      </a>
+      <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center border transition-all duration-200 hover:border-indigo-500/50 hover:text-indigo-400 shadow-md" style="background-color: rgba(0,0,0,0.05); border-color: var(--card-border); color: var(--text-muted)">
+        <i class="fa-solid fa-envelope text-base"></i>
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="mt-6 text-center relative z-10">
+    <p id="text-footer" class="text-[9px] tracking-widest uppercase" style="color: var(--text-muted);">
+      &copy; 2026 reserv and protacion web made by gael scripts
+    </p>
+  </footer>
+
+  <script>
+    // --- Lógica de Cambio de Tema ---
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeText = document.getElementById('theme-text');
+    const htmlElement = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        htmlElement.setAttribute('data-theme', 'white-abstract');
+        themeText.textContent = htmlElement.getAttribute('data-lang') === 'en' ? 'Dark Mode' : 'Modo Oscuro';
+      } else {
+        htmlElement.setAttribute('data-theme', 'dark');
+        themeText.textContent = htmlElement.getAttribute('data-lang') === 'en' ? 'Light Mode' : 'Modo Claro';
+      }
+    });
+
+    // --- Sistema de Traducción Multilingüe ---
+    const translations = {
+      es: {
+        features: "Características",
+        title: "Gael Page: Próximamente",
+        status: "Estado: Verificando Entorno",
+        description: "Algo increíble está en camino. Nuestro nuevo ecosistema llegará pronto impulsado por componentes modernos de Wind UI.",
+        progressLbl: "Progreso del Despliegue",
+        progressVal: "85% COMPLETADO",
+        analysis: "Analizando firmas digitales y hashes del sistema...",
+        footer: "© 2026 Gael Page. Todos los derechos reservados.",
+        toggleBtn: "Modo Claro"
+      },
+      en: {
+        features: "Features",
+        title: "Gael Page: Coming Soon",
+        status: "Status: Verifying Environment",
+        description: "Something incredible is in the works. Our new ecosystem is arriving soon powered by modern Wind UI components.",
+        progressLbl: "System Deployment Progress",
+        progressVal: "85% COMPLETE",
+        analysis: "Analyzing digital signatures and system hashes...",
+        footer: "© 2026 Gael Page. All rights reserved.",
+        toggleBtn: "Light Mode"
+      },
+      fr: {
+        features: "Fonctionnalités",
+        title: "Gael Page: Bientôt disponible",
+        status: "Statut: Vérification de l'environnement",
+        description: "Quelque chose d'incroyable se prépare. Notre nouvel écosystème arrive bientôt, propulsé por des composants Wind UI modernes.",
+        progressLbl: "Progression du Déploiement",
+        progressVal: "85% ACCOMPLI",
+        analysis: "Analyse des signatures numériques et des hachages...",
+        footer: "© 2026 Gael Page. Tous droits réservés.",
+        toggleBtn: "Mode Clair"
+      },
+      de: {
+        features: "Eigenschaften",
+        title: "Gael Page: Demnächst verfügbar",
+        status: "Status: Umgebung wird überprüft",
+        description: "Etwas Unglaubliches ist in Arbeit. Unser neues Ökosystem erscheint bald, angetrieben von modernen Wind UI-Komponenten.",
+        progressLbl: "Bereitstellungsfortschritt",
+        progressVal: "85% FERTIGGESTELLT",
+        analysis: "Digitale Signaturen und System-Hashes werden analysiert...",
+        footer: "© 2026 Gael Page. Alle Rechte vorbehalten.",
+        toggleBtn: "Heller Modus"
+      },
+      ko: {
+        features: "기능",
+        title: "Gael Page: 출시 예정",
+        status: "상태: 환경 확인 중",
+        description: "놀라운 일이 준비 중입니다. 현대적인 Wind UI 구성 요소를 기반으로 한 새로운 생태계가 곧 출시됩니다.",
+        progressLbl: "시스템 배포 진행률",
+        progressVal: "85% 완료됨",
+        analysis: "디지털 서명 및 시스템 해시 분석 중...",
+        footer: "© 2026 Gael Page. 판권 소유.",
+        toggleBtn: "라이트 모드"
+      },
+      zh: {
+        features: "功能",
+        title: "Gael Page: 即将推出",
+        status: "状态: 正在验证环境",
+        description: "重大更新正在筹备中。由现代 Wind UI 组件驱动 brand 新生态系统即将问世。",
+        progressLbl: " Centos 部署进度",
+        progressVal: "85% 完成",
+        analysis: "正在分析数字签名和系统哈希...",
+        footer: "© 2026 Gael Page. 版权所有。",
+        toggleBtn: "浅色模式"
+      },
+      morse: {
+        features: "..-. . .- - ..- .-. . ...",
+        title: "--. .- . .-.. / .--. .- --. . / -.-. --- -- .. -. --. / ... --- --- -.",
+        status: "... - .- - ..- ... / ... ...-",
+        description: "... --- -- . - .... .. -. --. / .. -. -.-. .-. . -.. .. -... .-.. . / .. ... / -.-. --- -- .. -. --.",
+        progressLbl: ".--. .-. --- --. .-. . ... ...",
+        progressVal: "---.. ..... ..--.- / -.-. --- -- .--. .-.. . - .",
+        analysis: ".- -. .- .-.. -.-- --.. .. -. --. ...",
+        footer: "-.-. --- .--. -.-- .-. .. --. .... - / ..--- ----- ..--- -....",
+        toggleBtn: "-.-. .-.. .- .-. ---"
+      }
+    };
+
+    const langBtn = document.getElementById('lang-btn');
+    const langDropdown = document.getElementById('lang-dropdown');
+    const currentLangSpan = document.getElementById('current-lang');
+
+    // Desplegar / ocultar menú
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle('show');
+    });
+
+    // Cerrar si se hace click fuera
+    document.addEventListener('click', () => {
+      langDropdown.classList.remove('show');
+    });
+
+    // Cambiar idioma dinámicamente
+    langDropdown.querySelectorAll('li').forEach(item => {
+      item.addEventListener('click', function() {
+        const selectedLang = this.getAttribute('data-lang');
+        currentLangSpan.textContent = this.textContent;
+        htmlElement.setAttribute('data-lang', selectedLang);
+        
+        // Aplicar textos traducidos
+        document.getElementById('text-features').textContent = translations[selectedLang].features;
+        document.getElementById('text-title').textContent = translations[selectedLang].title;
+        document.getElementById('text-status').textContent = translations[selectedLang].status;
+        document.getElementById('text-description').textContent = translations[selectedLang].description;
+        document.getElementById('text-progress-lbl').textContent = translations[selectedLang].progressLbl;
+        document.getElementById('text-progress-val').textContent = translations[selectedLang].progressVal;
+        document.getElementById('text-analysis').textContent = translations[selectedLang].analysis;
+        document.getElementById('text-footer').innerHTML = translations[selectedLang].footer;
+        themeText.textContent = translations[selectedLang].toggleBtn;
+      });
+    });
+  </script>
+</body>
+</html>
